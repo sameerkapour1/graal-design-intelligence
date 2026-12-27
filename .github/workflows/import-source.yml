@@ -28,7 +28,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/graal-import"
           unzip -q GRAAL-v0.1.0.zip -d "$RUNNER_TEMP/graal-import"
           test -d "$RUNNER_TEMP/graal-import/GRAAL"
-          rsync -a --delete             --exclude='.git/'             --exclude='GRAAL-v0.1.0.zip'             "$RUNNER_TEMP/graal-import/GRAAL/" ./
+          rsync -a             --exclude='.git/'             --exclude='GRAAL-v0.1.0.zip'             "$RUNNER_TEMP/graal-import/GRAAL/" ./
 
       - name: Validate imported source
         shell: bash
