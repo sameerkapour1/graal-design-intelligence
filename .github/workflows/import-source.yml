@@ -28,7 +28,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/graal-import"
           unzip -q GRAAL-v0.1.0.zip -d "$RUNNER_TEMP/graal-import"
           test -d "$RUNNER_TEMP/graal-import/GRAAL"
-          rsync -a             --exclude='.git/'             --exclude='GRAAL-v0.1.0.zip'             "$RUNNER_TEMP/graal-import/GRAAL/" ./
+          # Keep the CI workflow already installed in the repository.
+          # GitHub blocks this automation token from modifying workflow files.
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='GRAAL-v0.1.0.zip' \
+            --exclude='.github/workflows/ci.yml' \
+            "$RUNNER_TEMP/graal-import/GRAAL/" ./
 
       - name: Validate imported source
         shell: bash
