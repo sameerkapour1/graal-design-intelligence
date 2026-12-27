@@ -1,13 +1,11 @@
-# Security Policy
+# Security policy
 
-## Reporting
+GRAAL itself is designed to run locally and uses Python's standard library for its CLI. It does not collect telemetry or send project files anywhere.
 
-Please do not publish exploitable vulnerabilities, credentials, access tokens, or private user data in public issues.
+## Third-party skills and MCP servers
 
-Use GitHub's private vulnerability reporting feature if enabled for this repository. Otherwise contact the maintainers through a private channel listed on the repository profile.
+Skills, scripts, browser extensions, npm packages, MCP servers, and hosted connectors execute with the permissions of the environment in which they run. Review source code, package provenance, permissions, network behavior, and dependencies before installing. Pin known-good versions or commits. Use a disposable branch or sandbox for unfamiliar tools.
 
-## Scope
+Never expose API keys, access tokens, customer data, private Figma files, or production credentials to untrusted agents or integrations.
 
-Report vulnerabilities involving executable scripts, dependency installation, unsafe file handling, credential exposure, prompt/tool injection risks in integrations, and CI workflows.
-
-GRAAL skills are instructions for AI agents. Review skills and scripts before running them, especially when sourced from third parties. Never place secrets in prompts, project context files, logs, or committed examples.
+Report a security issue privately to the repository maintainer before public disclosure. Do not include live credentials or sensitive user data in issues.

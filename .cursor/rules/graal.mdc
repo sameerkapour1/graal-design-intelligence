@@ -1,0 +1,6 @@
+---
+description: GRAAL project-wide product UI/UX and design-system guardrails
+alwaysApply: true
+---
+
+Follow `AGENTS.md` for design and engineering rules. For substantial UI/UX work, consult `skills/graal-core/SKILL.md` and load only the relevant specialist skills. Read `PRODUCT.md`, `DESIGN.md`, and `UX_GUIDELINES.md` when present. Avoid generic AI aesthetics, reuse canonical tokens/components, implement realistic states, and inspect actual browser rendering before declaring completion.

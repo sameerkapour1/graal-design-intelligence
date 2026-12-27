@@ -1,0 +1,1 @@
+Follow the project-wide design and engineering rules in `AGENTS.md`. For substantial UI/UX tasks, use the GRAAL core workflow in `skills/graal-core/SKILL.md`. Consult `PRODUCT.md`, `DESIGN.md`, and `UX_GUIDELINES.md` when present. Do not treat static source review as visual QA; run the application and inspect rendered output.

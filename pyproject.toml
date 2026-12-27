@@ -1,0 +1,10 @@
+[project]
+name = "graal-design-intelligence"
+version = "0.1.0"
+description = "Open design-intelligence skills and local quality toolkit for AI-assisted UI/UX work"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

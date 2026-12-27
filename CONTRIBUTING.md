@@ -1,32 +1,34 @@
 # Contributing to GRAAL
 
-Thank you for helping improve open design intelligence for AI agents.
+GRAAL should become more useful through evidence, not sheer volume.
 
 ## Good contributions
 
-- Evidence-based design guidance and corrections.
-- Small, composable Agent Skills with clear inputs and outputs.
-- Reproducible workflows and framework adapters.
-- Tests for CLI behavior, token validation, and skill metadata.
-- Accessibility, localization, and responsive-design improvements.
-- Resource-atlas updates with primary links, license notes, and verification dates.
+- A skill that solves a distinct, repeatable design task.
+- A tested workflow that improves quality or reduces rework.
+- A design-system template or component contract with clear use/misuse guidance.
+- A quality check with low false-positive rates and documented limitations.
+- A new reference resource with provenance, current URL, license/service notes, and why it matters.
+- A correction to accessibility, responsive, interaction, or content guidance.
 
-## Contribution process
+## Requirements
 
-1. Open an issue describing the problem or proposed change.
-2. Keep changes focused; avoid bundling unrelated style opinions.
-3. Cite authoritative standards or primary documentation where relevant.
-4. Distinguish normative requirements, recommendations, and personal heuristics.
-5. Add or update tests for code changes.
-6. Submit a pull request with rationale, trade-offs, and verification steps.
+1. Explain the user problem and the intended audience.
+2. Distinguish universal principles from framework- or product-specific advice.
+3. Cite primary sources where possible; include source date or version for changing guidance.
+4. Do not copy third-party skill text, proprietary design assets, datasets, or copyrighted docs into this repository.
+5. Keep the core agent instructions concise; put detailed knowledge in the relevant skill or reference.
+6. Make optional integrations optional. Never require a paid service for the core workflow.
+7. Include tests for CLI or automation changes.
+8. Document known limitations and failure modes.
+9. Avoid unsupported claims such as “guaranteed pixel-perfect”, “fully accessible”, or “works with every agent”.
 
-## Design guidance quality bar
+## Pull request checklist
 
-Prefer specific, testable guidance over vague adjectives. Explain context and trade-offs. Do not treat a single aesthetic as universally correct. Avoid copying third-party skills or documentation; link to upstream projects and respect their licenses.
-
-## Local checks
-
-```bash
-python3 tools/graal.py validate-skills
-python3 -m unittest discover -s tests -v
-```
+- [ ] Scope and intended value are clear.
+- [ ] Sources and licenses are checked.
+- [ ] Agent Skills frontmatter and instructions are valid.
+- [ ] No duplicate or conflicting skill instructions are introduced.
+- [ ] Tooling changes have tests.
+- [ ] Docs and resource atlas are updated.
+- [ ] No secrets, proprietary assets, or copyrighted source text are included.

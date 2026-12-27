@@ -1,0 +1,24 @@
+{
+  "name": "GRAAL",
+  "version": "0.1.0",
+  "description": "Open design intelligence, agent skills, workflows, references, and local quality tooling for AI-assisted UI/UX work.",
+  "license": "MIT",
+  "agent_skill_format": "Agent Skills SKILL.md",
+  "python_minimum": "3.10",
+  "python_dependencies": [],
+  "skills": [
+    "graal-core",
+    "product-discovery",
+    "design-research",
+    "art-direction",
+    "design-system",
+    "ui-implementation",
+    "ux-review",
+    "visual-qa",
+    "accessibility",
+    "motion"
+  ],
+  "cli": "python3 tools/graal.py",
+  "telemetry": false,
+  "network_required_for_core": false
+}
