@@ -1,0 +1,51 @@
+name: Import complete GRAAL source archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify uploaded archive
+        shell: bash
+        run: |
+          test -f GRAAL-v0.1.0.zip || {
+            echo "::error::Upload GRAAL-v0.1.0.zip to the repository root before running this workflow."
+            exit 1
+          }
+          unzip -t GRAAL-v0.1.0.zip
+
+      - name: Extract complete source tree
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/graal-import"
+          unzip -q GRAAL-v0.1.0.zip -d "$RUNNER_TEMP/graal-import"
+          test -d "$RUNNER_TEMP/graal-import/GRAAL"
+          rsync -a --delete             --exclude='.git/'             --exclude='GRAAL-v0.1.0.zip'             "$RUNNER_TEMP/graal-import/GRAAL/" ./
+
+      - name: Validate imported source
+        shell: bash
+        run: |
+          python3 tools/graal.py validate-skills
+          python3 -m unittest discover -s tests -v
+
+      - name: Commit complete source tree
+        shell: bash
+        run: |
+          rm -f GRAAL-v0.1.0.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "feat: import complete GRAAL v0.1.0 source"
+            git push
+          fi
