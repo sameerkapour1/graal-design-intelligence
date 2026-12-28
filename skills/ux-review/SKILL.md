@@ -233,3 +233,16 @@ Sentence test before judging any chart: *"I want the reader to see ___."*
 **Caveats carried from atlas:** Linear/Stripe/Vercel values are secondary/approximate — principles and ratios are payload, hex needs re-verification [30][32][33]. 40px density = consensus, not proof [26]. Tufte/Few books cite-only [7][27].
 
 > **P0 payload sources:** Wave 1 — `research/data-collect/wave1/distilled/` (visual-qa-loop.md, craft-recipe.md, component-state-matrix.md), from 118 atlas sources in `research/data-collect/wave1/`; values marked ⚠️ are unverified GRAAL defaults, never cite as research. Wave 2 — `research/data-collect/wave2/distilled/` (dashboard-recipe.md, motion-taste-recipe.md), verified 2026-12-28; bracketed numbers are atlas entry citations in those files. Paid-book sources are cite-only; CC BY-NC-ND sources (Rams, Laws of UX site) are paraphrased/linked, never copied.
+
+## Dashboard drills checklist — wound edition (2026-12-28, baseline won 3/3)
+
+Score each drill pass/fail with counts, not impressions (`benchmarks/DASHBOARD_WOUND.md`):
+
+- [ ] **Content floor:** ≥380 visible words (ops-dashboard class); count them. Every alert carries named entity + ID + place + consequence + time + action verb. Generic alerts/headings ("Morning health", "Panel states") = P1 each.
+- [ ] **Richness parity:** buttons/actions and table rows counted vs brief need (fed-rep baseline: 15–17 buttons, 16 table rows; GRAAL shipped 11–12 / 9 and lost). Specific-noun scan: IDs, places, times in every list item; action on every alert/row.
+- [ ] **Density floor:** body 13px/1.45 dominant (not 12px), secondary 12.5px, labels 11px uppercase ls .06em; card padding 14–16px; section gap 16px; rows 40/32px. Dead-space audit: flag any card >25% empty; chart plot 180–220px, >240px without added series/annotation = P1.
+- [ ] **KPI discipline:** identical anatomy all cards — value 28–32px, delta + window, one context line. Invented targets/benchmarks/ranges = P0 honesty defect. Mixed micro-viz forms across cards = P1 clutter.
+- [ ] **Chrome law:** one accent + semantic status only; count competing accents. Familiar composition unless brief demands otherwise; creativity spend ≤5 — verdict strip OR accent treatment, not both; verdict strip repeating alerts = delete.
+- [ ] **Chart completeness:** direct labels, peak annotation, zero baseline, 1px #D9D9D9 gridlines ≤3 ticks, tooltip value+%, data table with total, grey-blue + 1 highlight. Largest element must not be emptiest.
+- [ ] **Ambition pass:** squint test, density/data-ink test, "what would baseline add?" — critique must name one richness upgrade with exact content, not only defects. Iteration without a richness upgrade fails the drill.
+- [ ] **Exemplar annotation:** compare density metrics (words/viewport, row height, padding), alert anatomy, KPI anatomy against Refero/Linear/Stripe/Carbon/Primer patterns — extract numbers, link+annotate, never copy.
