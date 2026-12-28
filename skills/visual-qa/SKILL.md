@@ -142,3 +142,16 @@ Defect-fixing alone lost dashboard 3/3 (`benchmarks/DASHBOARD_WOUND.md`): 4 scre
 - **Density test** — data-ink per viewport; flag cards >25% empty, chart plot >240px under-filled.
 - **"What would baseline add?" pass** — name the content/actions/rows a strong conventional build would include; add at least one richness upgrade (specific alerts with IDs/places/times, actions, rows) per iteration.
 - **Content-floor count** — visible words/buttons/rows vs brief floor (ops dashboard ≥380 words) recorded in the evidence pack.
+
+## Subtraction & Taste Iteration (rep3, 2026-12-28)
+Rep3: 4 QA iterations fixed geometry while dashboard shipped 891 words + mid-word pill wraps. Iterations must raise calm/taste, not only fix defects.
+
+Iteration sequence (minimum): 1 defect fix → 2 ambition/content-band → 3 subtraction/taste gate.
+- **Count every iteration:** visible words, buttons, total-mentions (checkout), accent count. Bands: dashboard 380–520 words/≤14 buttons, checkout 380–480/total ≤5. Over band = cut before any addition.
+- **Subtraction iteration mandatory:** remove/merge ≥1 element; duplicate entity/time across panels merged; screenshot diff shows calmer hierarchy. Justify surviving panels in one sentence each in run log.
+- **Calm-density screenshot checks:** body 13.5–14px, secondary ≥12.5px, padding 16–20px, saturated bars/contrasting peak, squint test = verdict→KPIs→chart→alerts in that order, no text-wall banner.
+- **Mobile polish gate at 390:** pills never wrap mid-word ("Delaye d" = fail), steps one line, sticky bar overlaps nothing, tables intact. Any wrap/overlap = P0, iterate.
+- **Checkout craft screenshot check:** display headline, ≥96px product visual, warm palette, no pre-selected payment visible, placeholders present.
+- **Taste gate:** score 8-dimension rubric from final screenshots; dashboard calm ≥8, checkout trust ≥8/craft ≥7. Below = taste iteration (type pairing, colour, hierarchy), not content addition.
+- **Exemplar side-by-side:** final screenshot beside 1 named exemplar; log 3 gaps with values + top-gap fix proof.
+- Run log records counts per iteration, subtraction made, rubric scores, exemplar gaps. No counts = QA incomplete.

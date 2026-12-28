@@ -246,3 +246,17 @@ Score each drill pass/fail with counts, not impressions (`benchmarks/DASHBOARD_W
 - [ ] **Chart completeness:** direct labels, peak annotation, zero baseline, 1px #D9D9D9 gridlines ≤3 ticks, tooltip value+%, data table with total, grey-blue + 1 highlight. Largest element must not be emptiest.
 - [ ] **Ambition pass:** squint test, density/data-ink test, "what would baseline add?" — critique must name one richness upgrade with exact content, not only defects. Iteration without a richness upgrade fails the drill.
 - [ ] **Exemplar annotation:** compare density metrics (words/viewport, row height, padding), alert anatomy, KPI anatomy against Refero/Linear/Stripe/Carbon/Primer patterns — extract numbers, link+annotate, never copy.
+
+## Band, Subtraction & Taste-Gate Review (rep3, 2026-12-28)
+Rep3 rubric: Baseline 197/240 vs GRAAL 188 — GRAAL won content/states, lost hierarchy/typography/spacing/colour/polish. Review must catch overcorrection, not only absence.
+
+Pass/fail checks, counted not vibes:
+1. **Content band:** dashboard 380–520 visible words + ≤14 buttons; checkout 380–480; over = P1 cut list naming panels to merge. Per-card prose ≤45 words; banner/verdict ≤30 words (no text walls).
+2. **Duplication audit:** same entity/ID/time in 2+ panels = merge finding. Every panel justified in one sentence or removed.
+3. **Calm density:** body 13.5–14px, secondary ≥12.5px, padding 16–20px, gaps 20–24px, saturated chart bars + contrasting peak, accent count =1 (+semantic red/amber only). Page height sanity vs content.
+4. **Total-mention count:** checkout total ≤5 mentions; each trust claim once. Count occurrences literally.
+5. **Checkout craft floor:** display headline + type pairing, product visual ≥96px, warm identity, no pre-selected payment, steps one line at 390, placeholders present, returns ≥14d if fiction allows. Creativity-0 scored on craft ≥7, trust ≥8.
+6. **Mobile polish gate:** pills/labels never wrap mid-word, sticky bars never overlap content, table cells intact at 390 — screenshot evidence required.
+7. **Taste gate scoring:** 8-dimension rubric with evidence per score; dashboard calm-scan ≥8, checkout trust ≥8/craft ≥7, marketing primary ≥8. Below gate blocks ship verdict.
+8. **Exemplar side-by-side:** 1 named exemplar per surface, 3 gaps with values, top gap fix verified in final screenshot.
+9. **Subtraction verdict:** review ends with remove/merge list; "add more" findings require band headroom proof.
