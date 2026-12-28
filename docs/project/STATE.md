@@ -4,7 +4,7 @@
 **Canonical repository:** https://github.com/sameerkapour1/graal-design-intelligence  
 **Published branch:** `main`  
 **Last inspected main commit:** `fc50d38e04de36964bff8f998b251d1501c6f7ff`  
-**Current project phase:** v0.2 engineering package verification and publication  
+**Current project phase:** Stage 0 freeze complete (v0.1.0 tagged); next is v0.2 archive inspection + Stage 1 validation/benchmark protocol before any v0.2 publication  
 **Owner:** repository owner
 
 ## Verified facts
@@ -12,10 +12,11 @@
 | Item | State | Evidence |
 |---|---|---|
 | Public GitHub repository | Published | Repository metadata and accessible main branch |
-| v0.1 source foundation | Published | 80 tracked files at the successful import commit |
+| v0.1 source foundation | Published and frozen | 80 tracked files at import commit `982bb82`; release/tag `v0.1.0` points at `982bb829cc4d1baf63d4cc6990bd44ed5c7f2fa2` (verified live 2026-12-28) |
+| Main after v0.1 | CI-only changes | 81 files on main; post-import commits touch only workflow files; no v0.2 source published |
 | CI configuration | Present | `.github/workflows/ci.yml` on main |
-| v0.2.0 source archive | Built locally; not yet imported to main | Local archive `GRAAL-v0.2.0.zip`; ZIP integrity check passed |
-| v0.2.0 Python tests | Passed locally | 10/10 tests passed on 2026-12-28 |
+| v0.2.0 source archive | Reported built locally; NOT inspected by current steward; not imported | Archive is not in the steward's possession; owner to supply ZIP for inspection before any import decision |
+| v0.2.0 Python tests | Reported passed locally (unverified) | 10/10 claimed 2026-12-28; must be re-run by steward on the inspected archive |
 | Agent skill validation | Passed locally | 10/10 skills validated |
 | Token sanity check | Passed locally | Example token file passed the GRAAL validator |
 | Browser adapter syntax | Passed locally | Node `--check` passed |
@@ -48,4 +49,4 @@ Never infer "done" from an intention, a generated file, a green import workflow 
 
 ## Next action
 
-Publish the verified local v0.2.0 archive using the repository's existing `Import complete GRAAL source archive` workflow, then verify the v0.2 files on main and inspect the CI result. The repository owner performs the mobile upload of the ZIP if no direct binary upload path is available to the current assistant connection.
+Do NOT publish the v0.2.0 archive yet. Sequence: (1) owner supplies the v0.2 ZIP to the steward (Muse) for inspection — file list, diff vs v0.1.0, tests re-run; (2) Stage 1 validation/benchmark protocol is designed and approved; (3) only then is v0.2 built/published on a branch via PR with owner approval. Importing an uninspected archive is prohibited.

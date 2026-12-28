@@ -33,10 +33,11 @@ Official references:
 
 | Participant | Best responsibility | Mode |
 |---|---|---|
-| ChatGPT (project steward) | Roadmap, task decomposition, research, repository records, integration synthesis | Read/write only via reviewed branches and available tools |
+| Muse, Meta personal agent (project steward, owner decision 2026-12-28) | Roadmap, task decomposition, research, repository records, verification, integration synthesis | GitHub connector, approval-gated writes, branch + PR only |
+| ChatGPT | Aside: optional reviewer opinion sought by owner, verified by steward before use | No write access, no parallel edits |
 | Muse Code implementation session | Scoped implementation on its own branch/worktree | Write, approval-gated |
 | Muse Code review session | Independent code, test, security, and maintainability review | Read-only |
-| Meta Muse personal agent | Optional planning/reminders/research outside code; only use supported connectors | No repository write access assumed |
+| Muse Code | Optional future coding lane if owner gains a suitable computer/budget | Not required; not on critical path |
 | Human owner | Product judgement, visual review, merge, release, spending and access approval | Final authority |
 
 ### Safe Muse Code trial

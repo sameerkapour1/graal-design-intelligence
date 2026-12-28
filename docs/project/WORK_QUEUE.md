@@ -9,8 +9,9 @@ Status vocabulary: `todo`, `in progress`, `blocked`, `in review`, `done`. A task
 | ID | Task | Owner | Status | Acceptance evidence |
 |---|---|---|---|---|
 | GRAAL-001 | Review and merge the project operating-model PR after human review | Repository owner | in review | PR #1 reviewed and merged by owner |
-| GRAAL-002 | Publish the locally built v0.2.0 archive using the import workflow | Repository owner + assistant | todo | Successful workflow run and v0.2 files present on main |
-| GRAAL-003 | Verify CI on the imported v0.2 commit and reconcile project state | Assistant / CI | blocked by GRAAL-002 | Green CI run; published file list and commit linked in STATE.md |
+| GRAAL-002 | Inspect the locally built v0.2.0 archive (owner supplies ZIP); record file list, diff vs v0.1.0, re-run tests. No import in this task | Muse (steward) | todo | Inspection report with evidence; import decision recorded separately |
+| GRAAL-002b | Design Stage 1 validation/benchmark protocol and get owner approval | Muse (steward) | todo | Protocol doc approved by owner before v0.2 publication |
+| GRAAL-003 | Publish v0.2 via branch + PR only after GRAAL-002/002b; verify CI and reconcile state | Muse (steward) / CI | blocked by GRAAL-002, GRAAL-002b | PR merged by owner; green CI; commit linked in STATE.md |
 
 ## P1 — validate with real products
 
@@ -25,8 +26,8 @@ Status vocabulary: `todo`, `in progress`, `blocked`, `in review`, `done`. A task
 
 | ID | Task | Owner | Status | Acceptance evidence |
 |---|---|---|---|---|
-| GRAAL-008 | Evaluate Meta Muse Code as an independent read-only reviewer in an isolated test clone | Repository owner + assistant | todo | Account cost/privacy checked; tool installed; read-only review saved with evidence |
-| GRAAL-009 | Decide whether Meta Muse personal agent has useful, supported integrations for GRAAL planning | Repository owner | todo | Current connectors and permission boundaries verified; no repository write access assumed |
+| GRAAL-008 | (Optional future lane) Evaluate Muse Code if owner gains a suitable computer | Repository owner | todo | Only if device/budget exists; not on critical path |
+| GRAAL-009 | Muse personal agent is project steward (owner decision 2026-12-28); ChatGPT is aside — reviewer only via owner, no write access, no parallel edits | Repository owner | done | Owner decision recorded in DECISIONS.md D-010; GitHub connector verified read access, writes approval-gated |
 | GRAAL-010 | Validate the Figma MCP workflow using an available account/server | Repository owner + integration tester | todo | Reproducible read-only or token-export workflow and limitations |
 | GRAAL-011 | Review skill overlap and external resource licenses | Independent reviewer | todo | Review notes and links to upstream licenses/docs |
 

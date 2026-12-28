@@ -44,7 +44,7 @@ Record decisions that affect architecture, scope, security, project operations, 
 **Reason:** Preserve access for the project owner and contributors on free tiers.  
 **Consequence:** Prefer tools already available to the owner; never enable metered model APIs or paid services without explicit approval.
 
-## D-007 — Meta Muse is a possible collaborator; Muse Code is the coding-agent interface
+## D-007 — Meta Muse collaboration (corrected 2026-12-28; see D-010)
 
 **Date:** 2026-12-28  
 **Correction:** The project owner meant Meta's Muse, not the unrelated MUSE repository previously researched. The earlier reference to myths-labs/muse was a misunderstanding and must not be treated as the intended collaborator.  
@@ -66,3 +66,10 @@ Record decisions that affect architecture, scope, security, project operations, 
 **Decision:** The repository owner approves release tags, merges to main, paid service adoption, secrets, and external collaborator permissions.  
 **Reason:** AI tools can make mistakes and should not silently expand access or spend.  
 **Consequence:** AI may prepare PRs and release notes but cannot claim approval on the owner's behalf.
+
+## D-010 — Muse is steward; ChatGPT aside
+
+**Date:** 2026-12-28
+**Decision:** The owner chose Muse (Meta personal agent) as GRAAL project steward and collaborator. ChatGPT, which built v0.1.0 and drafted this operating model, is set aside: no repository write access, no steward role, no parallel edits. Its opinion may be sought by the owner as a reviewer and must be verified by the steward before use.
+**Verified facts:** Muse is connected to this repository through the GitHub connector as the owner account, with the GRAAL repository selected. Read access, cloning, diffing and test runs were verified 2026-12-28 (Stage 0). Writes are approval-gated; Muse cannot create tags/releases through the connector (owner created v0.1.0 by phone). Earlier claims in this branch that Muse probably cannot clone/review/push were wrong and are superseded.
+**Consequence:** One writer/steward at a time (D-004). Muse Code remains an optional future lane only if the owner gains a suitable computer and budget; it is not required.

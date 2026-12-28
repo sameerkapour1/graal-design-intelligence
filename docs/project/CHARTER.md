@@ -1,7 +1,7 @@
 # GRAAL Project Charter
 
 **Project:** GRAAL — Open Design Intelligence for AI Agents  
-**Status:** Foundation published; engineering milestone v0.2.0 built locally and awaiting repository import  
+**Status:** Foundation published and frozen as release v0.1.0 (tag at commit `982bb829cc4d1baf63d4cc6990bd44ed5c7f2fa2`); v0.2 work is gated behind archive inspection and a validation protocol (see STATE.md)  
 **Canonical project record:** this repository, especially `docs/project/`  
 **Project owner / final product decision-maker:** repository owner
 

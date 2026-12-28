@@ -8,9 +8,11 @@ This roadmap is outcome-led. Each stage must pass its exit gate before being lab
 
 Includes the original agent skills, design knowledge base, templates, prompts, resource atlas, CLI, tests, and repository governance files.
 
-## Stage 1 — Engineering toolkit (v0.2.0)
+## Stage 1 — Validation protocol, then engineering toolkit (v0.2.0)
 
-**Status:** Built locally; repository publication pending.
+**Status:** Protocol not yet designed; v0.2 archive reported built locally but uninspected — publication is gated, not pending.
+
+Order of work: (a) inspect the v0.2 archive, (b) design and approve the benchmark/validation protocol (Stage 2 cases and rubric) BEFORE publishing engineering changes, (c) publish v0.2 on a branch via PR. Validation design precedes engineering publication so the toolkit is built to be measured.
 
 Deliverables:
 - Evidence-backed evaluation schema and CLI.
@@ -20,7 +22,7 @@ Deliverables:
 - Tests, CI coverage, and honest build-status documentation.
 
 Exit gate:
-- Archive is imported without replacing repository-owned workflow files.
+- Archive was inspected (file list + diff vs v0.1.0 recorded) before import, and imported without replacing repository-owned workflow files.
 - All 10 or more tests pass in CI.
 - All skills and token examples validate.
 - CLI help and integration syntax checks pass.
