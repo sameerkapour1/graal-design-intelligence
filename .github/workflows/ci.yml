@@ -1,23 +1,69 @@
-name: CI
+name: GRAAL CI
 
 on:
   push:
-    branches: [main]
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  validate:
+  python-core:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.13']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
       - name: Validate skills
         run: python tools/graal.py validate-skills
+      - name: Validate example tokens
+        run: python tools/graal.py validate-tokens templates/tokens/tokens.example.json
+      - name: Validate benchmark rubric JSON
+        run: python -m json.tool benchmarks/rubric.json > /dev/null
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Smoke-test CLI help
+        run: |
+          python tools/graal.py --help
+          python tools/benchmark.py --help
+          python tools/figma.py --help
+
+  browser-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser QA dependencies
+        working-directory: integrations/browser-qa
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: integrations/browser-qa
+        run: npx playwright install --with-deps chromium
+      - name: Start accessible fixture server
+        working-directory: integrations/browser-qa
+        run: |
+          python3 ../../tests/browser-qa/serve_fixture.py >/tmp/graal-fixture.log 2>&1 &
+          echo $! >/tmp/graal-fixture.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/graal-fixture.log
+          exit 1
+      - name: Run multi-route browser QA
+        working-directory: integrations/browser-qa
+        run: node audit.mjs --url http://127.0.0.1:4173 --paths /,/about --out ../../graal-browser-qa-artifacts
+      - name: Upload browser QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: graal-browser-qa-smoke-test
+          path: graal-browser-qa-artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
