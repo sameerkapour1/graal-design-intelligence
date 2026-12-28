@@ -2,6 +2,7 @@ name: GRAAL CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -18,46 +19,70 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Validate skills, tokens, tests, and CLI
+      - name: Validate core, skills, tokens, tests, and CLI
         shell: bash
         run: |
           python tools/graal.py validate-skills
           python tools/graal.py validate-tokens templates/tokens/tokens.example.json
           python -m unittest discover -s tests -v
           python tools/graal.py --help
-          if [[ -f benchmarks/rubric.json ]]; then
-            python -m json.tool benchmarks/rubric.json > /dev/null
-            python tools/benchmark.py --help
-            python tools/figma.py --help
-          else
-            echo "v0.2.0 benchmark/Figma additions are not imported yet; skipping those checks."
+          if [[ -f tools/graal_eval.py ]]; then
+            python tools/graal.py evaluate --help
+            python tools/graal.py evaluate templates/project/EVALUATION.json --json > /tmp/graal-evaluation.json
+            python -c "import json; d=json.load(open('/tmp/graal-evaluation.json')); assert d['status']=='incomplete' and d['score_percent'] is None"
+          fi
+          if [[ -d benchmarks/cases ]]; then
+            count=$(find benchmarks/cases -maxdepth 1 -type f -name '*.md' | wc -l)
+            test "$count" -ge 3
           fi
 
-  browser-integration:
+  browser-qa:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - name: Run browser integration smoke test
+      - name: Check optional browser integration is available
+        id: browser
         shell: bash
         run: |
-          if [[ ! -f integrations/browser-qa/package.json ]]; then
-            echo "Optional browser integration is not imported yet; skipping this job."
-            exit 0
+          if [[ -f integrations/playwright/package.json && -f integrations/playwright/graal-visual-qa.cjs && -f tests/fixtures/browser-smoke/index.html ]]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Browser QA adapter/fixture not imported yet; skipping smoke test."
           fi
-          cd integrations/browser-qa
-          npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
-          python3 ../../tests/browser-qa/serve_fixture.py >/tmp/graal-fixture.log 2>&1 &
+      - name: Install browser QA dependencies
+        if: steps.browser.outputs.available == 'true'
+        working-directory: integrations/playwright
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        if: steps.browser.outputs.available == 'true'
+        working-directory: integrations/playwright
+        run: npx playwright install --with-deps chromium
+      - name: Serve local smoke fixture
+        if: steps.browser.outputs.available == 'true'
+        shell: bash
+        run: |
+          python3 -m http.server 4173 --directory tests/fixtures/browser-smoke >/tmp/graal-fixture.log 2>&1 &
           for attempt in $(seq 1 20); do
-            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi
+            if curl --fail --silent http://127.0.0.1:4173/index.html >/dev/null; then
+              exit 0
+            fi
             sleep 1
           done
-          node audit.mjs --url http://127.0.0.1:4173 --paths /,/about --out ../../graal-browser-qa-artifacts
+          cat /tmp/graal-fixture.log
+          exit 1
+      - name: Run browser QA smoke test
+        if: steps.browser.outputs.available == 'true'
+        run: |
+          node integrations/playwright/graal-visual-qa.cjs \
+            --url http://127.0.0.1:4173/index.html \
+            --out graal-browser-qa-artifacts \
+            --viewports desktop:1280:800,mobile:390:844
       - name: Upload browser QA report
-        if: always()
+        if: always() && steps.browser.outputs.available == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: graal-browser-qa-smoke-test

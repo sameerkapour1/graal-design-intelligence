@@ -19,17 +19,30 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - name: Install browser QA dependencies
-        working-directory: integrations/browser-qa
-        run: npm install --no-audit --no-fund
-      - name: Install Chromium
-        working-directory: integrations/browser-qa
-        run: npx playwright install --with-deps chromium
-      - name: Audit target
-        working-directory: integrations/browser-qa
+      - name: Validate target URL and integration files
+        shell: bash
         env:
           GRAAL_AUDIT_URL: ${{ inputs.target_url }}
-        run: node audit.mjs --out ../../graal-browser-qa-artifacts
+        run: |
+          case "$GRAAL_AUDIT_URL" in
+            http://*|https://*) ;;
+            *) echo "::error::Provide an http:// or https:// target URL."; exit 1 ;;
+          esac
+          test -f integrations/playwright/package.json
+          test -f integrations/playwright/graal-visual-qa.cjs
+      - name: Install browser QA dependencies
+        working-directory: integrations/playwright
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: integrations/playwright
+        run: npx playwright install --with-deps chromium
+      - name: Audit target
+        env:
+          GRAAL_AUDIT_URL: ${{ inputs.target_url }}
+        run: |
+          node integrations/playwright/graal-visual-qa.cjs \
+            --url "$GRAAL_AUDIT_URL" \
+            --out graal-browser-qa-artifacts
       - name: Upload report and screenshots
         if: always()
         uses: actions/upload-artifact@v7
