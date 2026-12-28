@@ -10,7 +10,7 @@ Status vocabulary: `todo`, `in progress`, `blocked`, `in review`, `done`. A task
 |---|---|---|---|---|
 | GRAAL-001 | Review and merge the project operating-model PR after human review | Repository owner | in review | PR #1 reviewed and merged by owner |
 | GRAAL-002 | Inspect the locally built v0.2.0 archive (owner supplies ZIP); record file list, diff vs v0.1.0, re-run tests. No import in this task | Muse (steward) | todo | Inspection report with evidence; import decision recorded separately |
-| GRAAL-002b | Design Stage 1 validation/benchmark protocol and get owner approval | Muse (steward) | todo | Protocol doc approved by owner before v0.2 publication |
+| GRAAL-002b | Design Stage 1 validation/benchmark protocol and get owner approval | Muse (steward) | in review | Protocol approved by owner 2026-12-28; benchmarks/PROTOCOL.md + 3 frozen briefs + RUBRIC.md in PR |
 | GRAAL-003 | Publish v0.2 via branch + PR only after GRAAL-002/002b; verify CI and reconcile state | Muse (steward) / CI | blocked by GRAAL-002, GRAAL-002b | PR merged by owner; green CI; commit linked in STATE.md |
 
 ## P1 — validate with real products
