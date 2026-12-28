@@ -2,6 +2,12 @@ name: Import complete GRAAL source archive
 
 on:
   workflow_dispatch:
+    inputs:
+      archive_name:
+        description: Exact ZIP file name uploaded to the repository root
+        required: true
+        default: GRAAL-v0.2.0.zip
+        type: string
 
 permissions:
   contents: write
@@ -15,25 +21,32 @@ jobs:
 
       - name: Verify uploaded archive
         shell: bash
+        env:
+          ARCHIVE_NAME: ${{ inputs.archive_name }}
         run: |
-          test -f GRAAL-v0.1.0.zip || {
-            echo "::error::Upload GRAAL-v0.1.0.zip to the repository root before running this workflow."
+          if [[ "$ARCHIVE_NAME" != "GRAAL-v0.2.0.zip" ]]; then
+            echo "::error::For this importer, archive_name must be GRAAL-v0.2.0.zip."
+            exit 1
+          fi
+          test -f "$ARCHIVE_NAME" || {
+            echo "::error::Upload $ARCHIVE_NAME to the repository root before running this workflow."
             exit 1
           }
-          unzip -t GRAAL-v0.1.0.zip
+          unzip -t "$ARCHIVE_NAME"
 
       - name: Extract complete source tree
         shell: bash
+        env:
+          ARCHIVE_NAME: ${{ inputs.archive_name }}
         run: |
           mkdir -p "$RUNNER_TEMP/graal-import"
-          unzip -q GRAAL-v0.1.0.zip -d "$RUNNER_TEMP/graal-import"
+          unzip -q "$ARCHIVE_NAME" -d "$RUNNER_TEMP/graal-import"
           test -d "$RUNNER_TEMP/graal-import/GRAAL"
-          # Keep the CI workflow already installed in the repository.
-          # GitHub blocks this automation token from modifying workflow files.
+          # Preserve existing workflows: the Actions token cannot push workflow files.
           rsync -a \
             --exclude='.git/' \
-            --exclude='GRAAL-v0.1.0.zip' \
-            --exclude='.github/workflows/ci.yml' \
+            --exclude="$ARCHIVE_NAME" \
+            --exclude='.github/workflows/' \
             "$RUNNER_TEMP/graal-import/GRAAL/" ./
 
       - name: Validate imported source
@@ -41,17 +54,20 @@ jobs:
         run: |
           python3 tools/graal.py validate-skills
           python3 -m unittest discover -s tests -v
+          python3 tools/graal.py validate-tokens templates/tokens/tokens.example.json
 
       - name: Commit complete source tree
         shell: bash
+        env:
+          ARCHIVE_NAME: ${{ inputs.archive_name }}
         run: |
-          rm -f GRAAL-v0.1.0.zip
+          rm -f "$ARCHIVE_NAME"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
             echo "No source changes to commit."
           else
-            git commit -m "feat: import complete GRAAL v0.1.0 source"
+            git commit -m "feat: import complete GRAAL v0.2.0 source"
             git push
           fi
