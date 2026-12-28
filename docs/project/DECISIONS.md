@@ -5,7 +5,7 @@ Record decisions that affect architecture, scope, security, project operations, 
 ## D-001 — GitHub is the canonical project record
 
 **Date:** 2026-12-28  
-**Decision:** The repository is the durable source of truth for the charter, status, roadmap, work queue, decisions, implementation, and evidence links. Chat is an interface, not the only memory store.  
+**Decision:** The repository is the durable source of truth for the charter, status, work queue, decisions, implementation, and evidence links. Chat is an interface, not the only memory store.  
 **Reason:** Conversations can be truncated, compacted, unavailable, or resumed with incomplete context.  
 **Consequence:** Every meaningful work session must reconcile `STATE.md` and `WORK_QUEUE.md`.
 
@@ -42,14 +42,16 @@ Record decisions that affect architecture, scope, security, project operations, 
 **Date:** 2026-12-28  
 **Decision:** Core GRAAL remains free, local, and dependency-light. Paid models and hosted services are optional, never prerequisites.  
 **Reason:** Preserve access for the project owner and contributors on free tiers.  
-**Consequence:** Prefer Python standard library, GitHub-hosted public repository workflows, local browser tooling, and existing agent access.
+**Consequence:** Prefer tools already available to the owner; never enable metered model APIs or paid services without explicit approval.
 
-## D-007 — MUSE is an optional continuity companion, not a dependency
+## D-007 — Meta Muse is a possible collaborator; Muse Code is the coding-agent interface
 
 **Date:** 2026-12-28  
-**Decision:** Evaluate MUSE from https://github.com/myths-labs/muse as an optional project notebook and continuity workflow. Do not treat the MUSE project as a GitHub collaborator identity or assume it can autonomously edit GRAAL.  
-**Reason:** MUSE documents persistent project lanes, decisions, progress, evidence, and handoffs; its website describes native continuity support for Codex and Claude Code, while other clients use skill adapters.  
-**Consequence:** Keep the same information in GRAAL's repository documents so the project remains understandable without MUSE. Trial install only after reading its current docs, reviewing scripts/hooks, backing up the workspace, and testing rollback.
+**Correction:** The project owner meant Meta's Muse, not the unrelated MUSE repository previously researched. The earlier reference to myths-labs/muse was a misunderstanding and must not be treated as the intended collaborator.  
+**Decision:** Evaluate Meta's Muse personal agent and, for repository engineering, Meta's separate Muse Code terminal/CI coding agent. Muse Code is the directly relevant coding tool: Meta documents subagents, staged/parallel workflows, independent sessions, session messaging, and Git worktree isolation.  
+**Limits:** Meta's Muse personal agent is not known to us as a GitHub bot account that can simply be invited to this repository. Muse Code is run by a person in a project workspace; GitHub collaboration still happens through branches and pull requests. Some workflow features are rollout/build dependent, and session messaging is documented for macOS/Linux, not Windows.  
+**Cost/privacy:** Muse Code requires Meta authentication. Meta documents subscription and pay-as-you-go billing; assume no free allowance unless the owner's account explicitly confirms it. Subscription Contributor mode can use submitted prompts, code, files, context, and responses to train future models; keep it off for GRAAL unless the owner explicitly chooses otherwise.  
+**Consequence:** Keep GitHub project records canonical. Trial Muse Code only with an isolated clone/worktree, read-only review task first, no credentials in prompts, standard/non-training mode, and a spending limit of zero unless the owner approves a budget. Meta Muse personal-agent access can be explored separately; do not give it repository write permissions without an explicit security review.
 
 ## D-008 — Evidence labels govern project status
 

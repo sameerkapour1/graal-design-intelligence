@@ -4,13 +4,13 @@ This is the canonical to-do list. Update it whenever work starts, finishes, beco
 
 Status vocabulary: `todo`, `in progress`, `blocked`, `in review`, `done`. A task is done only when its acceptance evidence is recorded in this file or a linked issue/PR.
 
-## P0 — protect continuity and publish v0.2
+## P0 — project continuity and safe delivery
 
 | ID | Task | Owner | Status | Acceptance evidence |
 |---|---|---|---|---|
-| GRAAL-001 | Upload `GRAAL-v0.2.0.zip` to repository root and run the import workflow | Repository owner + assistant | todo | Successful workflow run and v0.2 files present on main |
-| GRAAL-002 | Verify CI on the imported v0.2 commit | Assistant / CI | blocked by GRAAL-001 | Green CI run; logs linked in project state |
-| GRAAL-003 | Reconcile manifest, README, build status, and published file tree | Assistant | todo | File counts and version fields checked against main |
+| GRAAL-001 | Review and merge the project operating-model PR after human review | Repository owner | in review | PR #1 reviewed and merged by owner |
+| GRAAL-002 | Publish the locally built v0.2.0 archive using the import workflow | Repository owner + assistant | todo | Successful workflow run and v0.2 files present on main |
+| GRAAL-003 | Verify CI on the imported v0.2 commit and reconcile project state | Assistant / CI | blocked by GRAAL-002 | Green CI run; published file list and commit linked in STATE.md |
 
 ## P1 — validate with real products
 
@@ -21,13 +21,14 @@ Status vocabulary: `todo`, `in progress`, `blocked`, `in review`, `done`. A task
 | GRAAL-006 | Run baseline vs GRAAL-assisted dashboard benchmark | Two independent agent runs | todo | Paired prompts, commits, screenshots, scores, and reviewer evidence |
 | GRAAL-007 | Run checkout and marketing benchmark cases | Two independent agent runs | todo | Paired evidence sets and scored reports |
 
-## P2 — improve collaboration and integration
+## P2 — collaboration and integration
 
 | ID | Task | Owner | Status | Acceptance evidence |
 |---|---|---|---|---|
-| GRAAL-008 | Trial MUSE continuity workflow alongside GRAAL | Repository owner + compatible coding agent | todo | Installation reviewed, backup/rollback tested, one lane saved and resumed |
-| GRAAL-009 | Validate the Figma MCP workflow using an available account/server | Repository owner + integration tester | todo | Reproducible read-only or token-export workflow and limitations |
-| GRAAL-010 | Review skill overlap and external resource licenses | Independent reviewer | todo | Review notes and links to upstream licenses/docs |
+| GRAAL-008 | Evaluate Meta Muse Code as an independent read-only reviewer in an isolated test clone | Repository owner + assistant | todo | Account cost/privacy checked; tool installed; read-only review saved with evidence |
+| GRAAL-009 | Decide whether Meta Muse personal agent has useful, supported integrations for GRAAL planning | Repository owner | todo | Current connectors and permission boundaries verified; no repository write access assumed |
+| GRAAL-010 | Validate the Figma MCP workflow using an available account/server | Repository owner + integration tester | todo | Reproducible read-only or token-export workflow and limitations |
+| GRAAL-011 | Review skill overlap and external resource licenses | Independent reviewer | todo | Review notes and links to upstream licenses/docs |
 
 ## Task discipline
 

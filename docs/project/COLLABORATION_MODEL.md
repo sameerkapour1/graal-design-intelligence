@@ -13,19 +13,44 @@
 
 An AI can cover more than one role across different tasks, but it must not be the only implementer and approver for the same change.
 
-## Why collaborate with MUSE?
+## Meta AI collaborators: Muse and Muse Code
 
-The current project reference is **MUSE — Memory-Unified Skills & Execution**, upstream: https://github.com/myths-labs/muse (MIT). Its published description positions it as a project notebook and continuity runtime: it stores roles, decisions, progress, unresolved issues, evidence, and next actions, and supports handoffs between compatible coding assistants.
+The owner meant Meta's Muse. There are two relevant Meta products; do not confuse them:
 
-MUSE is not itself a human GitHub account that can be invited as a repository collaborator. It is also not a replacement for a code reviewer or for GRAAL's design intelligence. It may be useful as a local continuity companion when work is done in Codex or Claude Code. Its website describes native shared continuity for those clients; other tools are described as using skill adapters rather than equivalent certified continuity.
+- **Muse (personal AI agent):** Meta describes it as a personal agent that works through a dedicated secure VM and browser, accessed through the Muse app or WhatsApp. This may help with planning and general project tasks, but the public product information we reviewed does not establish a supported GitHub repository write/review integration for our use case.
+- **Muse Code (coding agent):** Meta's terminal/CI coding agent built for Muse Spark. It can inspect a project, edit code, run commands, and, on supported builds, coordinate subagents and staged workflows. Its session messaging allows independent live sessions to hand off bounded tasks and review requests. Use this for actual coding collaboration if the owner can run it on a supported computer.
 
-Recommended division:
-- **GRAAL:** design and engineering knowledge, quality rubric, skills, tools, and benchmarks.
-- **MUSE (optional):** session continuity, saved work lanes, handoffs, and cross-session project notes.
-- **GitHub:** canonical files, issues, branches, pull requests, tests, and evidence links.
-- **Human owner:** scope, safety, quality judgement, merge/release, and external access approval.
+Official references:
+- Muse personal agent: https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/
+- Muse Code overview: https://dev.meta.ai/docs/muse-code
+- Workflows: https://dev.meta.ai/docs/muse-code/workflows
+- Session messaging: https://dev.meta.ai/docs/muse-code/session-messaging
+- Permissions and safety: https://dev.meta.ai/docs/muse-code/permissions
+- Authentication and billing: https://dev.meta.ai/docs/muse-code/auth
+- Pricing and rate limits: https://dev.meta.ai/docs/pricing-rate-limits
 
-Do not install MUSE automatically into the project owner's environment from this chat. First review the current upstream installation guide, inspect scripts and hooks, back up the workspace, install in a test copy, verify save/resume and rollback, and then decide whether to adopt it.
+### Recommended GRAAL agent split
+
+| Participant | Best responsibility | Mode |
+|---|---|---|
+| ChatGPT (project steward) | Roadmap, task decomposition, research, repository records, integration synthesis | Read/write only via reviewed branches and available tools |
+| Muse Code implementation session | Scoped implementation on its own branch/worktree | Write, approval-gated |
+| Muse Code review session | Independent code, test, security, and maintainability review | Read-only |
+| Meta Muse personal agent | Optional planning/reminders/research outside code; only use supported connectors | No repository write access assumed |
+| Human owner | Product judgement, visual review, merge, release, spending and access approval | Final authority |
+
+### Safe Muse Code trial
+
+1. Do not install or run it on the default branch.
+2. Use a local clone or isolated test copy; back up uncommitted work first.
+3. Start with a read-only review of one PR. Ask it to return file/line references, test evidence, risks, and unanswered questions; do not allow writes in the review session.
+4. If the review is useful, give an implementation session a separate Git worktree and one bounded task.
+5. Run the tests, inspect the diff, request a separate review, and merge only through the normal GitHub PR path.
+6. Confirm the account's current plan and usage allowance before use. Meta documents subscription and pay-as-you-go billing; do not assume the tool is free.
+7. Use Standard mode and disable subscription Contributor mode for proprietary or private work unless the owner explicitly opts into its data-use terms. Keep API keys in a local secret store, never in prompts or repository files.
+8. Do not use unrestricted/YOLO permissions. Keep approval and sandboxing enabled.
+
+Meta documents that workflows and session messaging availability can vary by build/platform. Session messaging is documented for macOS/Linux; Windows does not currently have that feature in the product documentation we reviewed. If Muse Code cannot run on the owner's current device or account, keep it as a future review lane and use GitHub PR review or another available agent instead.
 
 ## Multi-agent collaboration protocol
 
@@ -45,5 +70,6 @@ Never let multiple agents make concurrent edits to the same files. For parallel 
 - Use the tools already available to the owner first.
 - Keep a small number of high-value agents; multiple agents are not automatically better.
 - Research and review can be read-only and cheap; delegate implementation only when a local coding runtime is available.
+- Check whether subagents/workflows multiply model usage. Keep parallelism narrow.
 - No agent should request or write credentials into repository files, prompts, or terminal arguments.
 - If the current assistant cannot execute a task in the user's coding environment, it must create a precise handoff rather than claim it has done so.
