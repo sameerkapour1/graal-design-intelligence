@@ -1,0 +1,40 @@
+name: GRAAL Browser QA (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: Public or staging URL to audit (never use private/authenticated production data)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser QA dependencies
+        working-directory: integrations/browser-qa
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        working-directory: integrations/browser-qa
+        run: npx playwright install --with-deps chromium
+      - name: Audit target
+        working-directory: integrations/browser-qa
+        env:
+          GRAAL_AUDIT_URL: ${{ inputs.target_url }}
+        run: node audit.mjs --out ../../graal-browser-qa-artifacts
+      - name: Upload report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: graal-browser-qa
+          path: graal-browser-qa-artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
