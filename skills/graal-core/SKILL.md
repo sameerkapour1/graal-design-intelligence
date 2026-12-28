@@ -4,7 +4,7 @@ description: Orchestrate end-to-end product UI/UX work using GRAAL's product-fir
 license: MIT
 metadata:
   author: GRAAL
-  version: 0.1.0
+  version: 0.2.0-dev
 ---
 
 # GRAAL Core
@@ -117,3 +117,31 @@ A deliverable is not ready merely because it compiles. Use `docs/standards/QUALI
 ## References
 
 Consult `docs/brain/` for design principles, `docs/workflows/` for repeatable processes, and `docs/resources/RESOURCE_ATLAS.md` for optional external tools.
+
+## Context rules — where the budget goes (P0)
+
+| Surface | Winning quality | Spend distinctiveness on | Never sacrifice |
+|---|---|---|---|
+| Dashboard | Familiarity + density + scan speed | KPI hierarchy, data encoding | Convention, tabular numbers, contrast |
+| Checkout | Trust + honesty + fewest fields | Clarity of total, error recovery | Total-before-payment, no new fees, guest path |
+| Marketing | Distinctiveness + 5-second clarity | Type scale ≥3×, imagery, voice | One CTA, real proof, LCP, contrast |
+
+**Novelty budget:** Jakob's law — users spend most time on other sites. Convention is the default; break it only for measured gain, spent on **one** surface element, not everywhere. Pilot evidence: GRAAL won checkout (trust judgement) and lost dashboard/marketing by spending novelty where familiarity/clarity was judged.
+
+## Craft essentials (exact defaults, deviate with stated reason)
+
+- **Type anchors only:** 12/14/16/20/24/32/48px, hero 57–72; ratio 1.125 dense UI, 1.2–1.25 marketing; body line-height 1.5, headings 1.1–1.25 ls −0.02em; measure 45–90ch; micro-label floor 11px; hero:body ≥3×.
+- **Spacing:** 4px base, tokens 2/4/8/12/16/24/32/40/48/64/80/96/160; stack gaps 8/16/24; card padding 16–24; section 32–48; hero 64–96. Proximity = hierarchy: related 4–8, groups 16–24, sections 32+.
+- **Radius:** sm 4 / md 6–12 / lg 16 / xl 24; product default 6; trust surfaces 0 is valid.
+- **Colour:** semantic roles only, never raw hex in components; 12-step jobs (1–2 bg, 3–5 component, 6–8 border, 9–10 solid, 11–12 text), same steps light/dark; contrast 4.5:1 text, 3:1 large/UI; never colour alone for meaning.
+- **Dashboard:** 1 primary KPI top-left, 3–5 top row; every KPI = value + delta + benchmark + trend (naked number = unfinished); numbers right-aligned tabular; paginate/virtualise >200 rows; body 13–14/20.
+- **Checkout:** ideal 7–8 fields vs 14.88 average — every field justifies itself; final total BEFORE payment fields; NO new fees at review; guest-first; CTA names next step + amount ("Pay $X").
+- **Hero:** 5-second test (what/who/what to click); H1 clamp(2.5rem,5vw,4.5rem) lh 1.1 <10 words; subline 18–22px; 1 primary CTA + 1 real proof; no carousel, no stock hero.
+- **Forms:** label 12px above, always visible (placeholder ≠ label); field 14px product / 16px mobile; item margin 32, buttons margin-top 48; reward-early-punish-late validation (blur, then live recheck); retain all input after error.
+- **Targets:** ≥44×44px touch (48 primary mobile); focus always visible.
+- **States law:** no component is designed until default/hover/focus/active/disabled/loading/error/empty/success are specified or N/A with reason; no screen is done without empty, loading, error states.
+- **Visual QA law:** no evidence = run does not count (see visual-qa skill). Minimum 2 see-and-fix iterations at 390×844 + 1280×800.
+- **Assets:** licence gate before any asset ships; one icon set per product; deliberate font pairing (system-font-only was a pilot polish cap) unless budget forbids, reason recorded.
+
+
+> **P0 payload source:** Data Collect Wave 1 distillation — `research/data-collect/wave1/distilled/` (visual-qa-loop.md, craft-recipe.md, component-state-matrix.md), from 118 atlas sources in `research/data-collect/wave1/`. Values marked ⚠️ are unverified GRAAL defaults, never cite as research.

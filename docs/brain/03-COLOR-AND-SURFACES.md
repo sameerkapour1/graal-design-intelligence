@@ -36,3 +36,10 @@ Do not merely invert colors. Revisit contrast, surface elevation, border visibil
 ## Color QA
 
 Check text and non-text contrast against the applicable WCAG criteria; selected, hover, disabled, error, success, and focus states; color-blind distinguishability; dark/light theme mapping; and contrast over images or gradients. Automated checks do not judge brand fit or visual hierarchy.
+
+## P0 colour-step jobs
+
+12-step semantic scale, same step = same job light/dark: 1 app bg · 2 subtle bg · 3 component bg · 4 component hover · 5 active/selected · 6 subtle border · 7 border/focus base · 8 hover border · 9 solid · 10 solid hover · 11 low-contrast text · 12 high-contrast text. Step 9 white text except sky/mint/lime/yellow/amber (dark text). Semantic roles only — never raw hex in components. Contrast: WCAG AA 4.5:1 text, 3:1 large/UI; APCA Lc 75 min body / 90 preferred. Reference neutrals (calibrate, don't copy): light fg `#1f2328`, muted `#656d76`, accent `#0969da`, border `#d0d7de`, dark canvas `#0d1117`; trust text `#0b0c0c`, focus `#ffdd00`, error `#ca3535`, success `#0f7a52`. Radius companions: 4/6–12/16/24, product default 6, trust 0 valid; borders over shadows for dense product separation.
+
+
+> **P0 payload source:** Data Collect Wave 1 distillation — `research/data-collect/wave1/distilled/` (visual-qa-loop.md, craft-recipe.md, component-state-matrix.md), from 118 atlas sources in `research/data-collect/wave1/`. Values marked ⚠️ are unverified GRAAL defaults, never cite as research.
