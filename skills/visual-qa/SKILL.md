@@ -107,3 +107,38 @@ Cannot capture → stop, report blocker, deliverable incomplete (Law applies). S
 
 
 > **P0 payload source:** Data Collect Wave 1 distillation — `research/data-collect/wave1/distilled/` (visual-qa-loop.md, craft-recipe.md, component-state-matrix.md), from 118 atlas sources in `research/data-collect/wave1/`. Values marked ⚠️ are unverified GRAAL defaults, never cite as research.
+
+## Working screenshot setup — verified 2026-12-28 (use this, not retries)
+
+Full record: `docs/workflows/SCREENSHOT_TOOLING.md`. Proven: workspace-local Chromium Headless Shell r1148 (Chromium 131) + Python Playwright venv; real renders at 390×844@2x and 1280×800, console + overflow report.
+
+```bash
+cd ~/workspace/graal/tools
+.venv/bin/python shot.py <file.html> <outdir> [--full]
+# → <name>-390.png, <name>-1280.png, <name>-report.json (console errors + overflow)
+```
+
+Setup from scratch if `tools/` wiped (~1 min). **Curl trick is mandatory:** `playwright install` downloader fails/stalls in this sandbox — fetch the shell zip directly from cdn.playwright.dev:
+
+```bash
+python3 -m venv ~/workspace/graal/tools/.venv
+~/workspace/graal/tools/.venv/bin/pip install playwright
+cd ~/workspace/graal/tools
+curl -L -o shell.zip "https://cdn.playwright.dev/dbazure/download/playwright/builds/chromium/1148/chromium-headless-shell-linux.zip"
+unzip -q shell.zip -d browsers/headless-shell && rm shell.zip
+```
+
+Do not retry: system chromium (absent), `playwright install --only-shell` (proxy/socket stall), bundled Chrome (WebGL domain-policy blocks). Google Fonts may fail headless — judge layout, note font caveat, 0 JS errors is the console gate. Keep `browsers/` + `.venv/` (~494MB) — deleting re-breaks every pilot.
+
+### Fallback ladder (in order, log which rung)
+1. `shot.py` — states, console, overflow, full-page.
+2. `browsers/headless-shell/chrome-linux/headless_shell --no-sandbox --disable-gpu --hide-scrollbars --window-size=390,844 --screenshot=out.png file:///abs/path.html` — viewport only.
+3. Re-run curl setup if binary missing.
+4. Static code critique ONLY if 1–3 impossible — log NOT visually verified; per the Law the run does not count as evidence.
+
+### Ambition-raising critique step (mandatory each iteration)
+Defect-fixing alone lost dashboard 3/3 (`benchmarks/DASHBOARD_WOUND.md`): 4 screenshot iterations fixing overflow/wrapping still lost to a no-screenshot baseline. Each iteration must therefore include, beside defect fixes:
+- **Squint test** — hierarchy legible blurred/at thumbnail size?
+- **Density test** — data-ink per viewport; flag cards >25% empty, chart plot >240px under-filled.
+- **"What would baseline add?" pass** — name the content/actions/rows a strong conventional build would include; add at least one richness upgrade (specific alerts with IDs/places/times, actions, rows) per iteration.
+- **Content-floor count** — visible words/buttons/rows vs brief floor (ops dashboard ≥380 words) recorded in the evidence pack.
