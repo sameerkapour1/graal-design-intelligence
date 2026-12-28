@@ -4,7 +4,7 @@ description: Validate a running interface using browser screenshots, viewport co
 license: MIT
 metadata:
   author: GRAAL
-  version: 0.1.0
+  version: 0.2.0-dev
 ---
 
 # Visual QA
@@ -67,3 +67,43 @@ Prioritize blockers and high-impact issues, implement corrections, rerun the exa
 ## Reporting
 
 State exactly what was tested. A screenshot review is not an accessibility audit; an automated accessibility pass is not a usability test; a pixel diff is not a product judgment.
+
+## The Law (P0, mandatory)
+
+> **No evidence = run does not count.** A UI deliverable without an evidence pack (screenshots at both viewports, axe result, Lighthouse scores, critique log, diff) is not done, not shipped, and not benchmark-eligible. If you cannot capture it, say so explicitly and record why; never silently skip. (Pilot lesson: 0 of 6 runs screenshot-inspected their own output.)
+
+## Free backbone stack ($0)
+
+| Tool | Role | Licence |
+|---|---|---|
+| Playwright + `toHaveScreenshot` | Render, interact, capture, compare | Apache-2.0 |
+| Playwright MCP / Chrome DevTools MCP | Agent inspects own output, console, traces | Apache-2.0 |
+| axe-core + `@axe-core/playwright` | WCAG automated gate | MPL-2.0 |
+| Lighthouse CI | Perf/a11y/best-practices budgets | Apache-2.0 |
+| pixelmatch | Iteration diffs | ISC |
+
+Excluded as backbone: Figma MCP (Starter 20 read calls/month), Applitools ($667/mo), Lost Pixel (archived), BackstopJS (seeking maintainer). Hosted VRT free tiers = optional review UI only.
+
+Setup: `npm i -D @playwright/test @axe-core/playwright pixelmatch pngjs @lhci/cli && npx playwright install --with-deps chromium`. Config: projects `mobile-390` (390×844, DPR 2, touch) and `desktop-1280` (1280×800); `toHaveScreenshot: { threshold: 0.2, maxDiffPixelRatio: 0.01, animations: 'disabled', caret: 'hide' }`; timezone UTC, locale fixed. Serve the build, never an HMR dev server.
+
+## The loop — minimum 2 iterations
+
+1. **Render deterministically:** seed fixtures, mock clock/APIs, disable animations, mask dynamic regions, `await document.fonts.ready` + networkidle before capture. Fallback-font screenshots are false critique targets.
+2. **Capture:** both viewports, viewport + full-page, scripted states: default, hover, focus-visible, active, empty, loading, error, success, disabled, long-content/overflow (+ dark mode side by side if shipped). Record any skipped state.
+3. **Measure — hard gates:** axe **0 critical / 0 serious**; console **0 errors**; failed requests **0** unexplained; Lighthouse a11y **≥95**, performance **≥85** (no >3pt regression), best-practices **≥90**; tap targets **≥44×44px** mobile; **no horizontal overflow** at 390; contrast WCAG AA 4.5:1 body / 3:1 large. Waivers need a written reason in the critique log.
+4. **See:** actually view screenshots (vision) against brief + rubric + exemplar pack. Written critique ranked P0 (breaks trust/usability) / P1 (hurts quality) / P2 (polish), fixes as concrete values ("card padding 12→16"), never vibes ("make it pop").
+5. **Fix + diff:** apply ranked fixes, re-render, pixelmatch diff vs previous iteration, report changed-pixel ratio every iteration. A 40% diff was a redesign — say so.
+6. **Repeat** steps 2–5 at least twice, or until no P0/P1 remain **and** all gates pass — whichever is later.
+7. **Evidence pack** attached to every delivery: `evidence/iter{n}/` screenshots, diff images + ratios, `axe.json`, `lighthouse.json`, `console.log`, `critique.md` (ranked critique, fixes, waivers).
+8. **Regression:** owner-approved screenshots become Git baselines; CI fails on unintended diff; update baselines only in reviewed commits, never auto-update in CI.
+
+## Anti-flake rules
+
+Same OS/container for baselines and CI (font rendering is flake source #1); frozen clock/seeded data; mask time/user-dependent regions; tolerance starts 0.2 / 0.01, tighten per surface, never loosen to silence a real change; pin tool versions; a flaky diff is investigated once then masked or fixed — never re-run until green.
+
+## Failure modes
+
+Cannot capture → stop, report blocker, deliverable incomplete (Law applies). Screenshot contradicts code → believe the screenshot. Axe passes but design is generic → gates are floors; vision critique vs exemplars decides. Fix breaks a gate → iterate again; never trade a hard gate for polish.
+
+
+> **P0 payload source:** Data Collect Wave 1 distillation — `research/data-collect/wave1/distilled/` (visual-qa-loop.md, craft-recipe.md, component-state-matrix.md), from 118 atlas sources in `research/data-collect/wave1/`. Values marked ⚠️ are unverified GRAAL defaults, never cite as research.

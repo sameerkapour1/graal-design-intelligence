@@ -4,7 +4,7 @@ description: Design and audit inclusive interfaces using semantic HTML, keyboard
 license: MIT
 metadata:
   author: GRAAL
-  version: 0.1.0
+  version: 0.2.0-dev
 ---
 
 # Accessibility Engineering
@@ -63,3 +63,34 @@ Use WCAG 2.2 AA as a practical baseline for web projects unless the product, jur
 7. Manual review of custom widgets and dynamic announcements.
 
 Automated tools detect only a subset of issues. Never claim full WCAG conformance from axe/Lighthouse alone. Record browser, assistive technology, test cases, results, and untested criteria.
+
+## Numeric gates (P0 — hard thresholds)
+
+| Gate | Threshold |
+|---|---|
+| axe-core (wcag2a/aa, 21aa, 22aa tags) | **0 critical, 0 serious**; moderate/minor logged fix-or-waive |
+| Lighthouse Accessibility | **≥95** |
+| Contrast | WCAG AA **4.5:1** text, **3:1** large text/UI; APCA spot-check Lc **75** min body, 90 preferred, 60 content, 45 headlines |
+| Tap targets | **≥44×44px** touch surfaces (48 primary mobile); 24px is the WCAG 2.2 AA floor, not the target; dense 32px controls only pointer-first admin with spacing compensation |
+| Focus indicator | 2px outline + 2px offset, high-contrast token, instant (no fade delay); trust-grade focus colour class `#ffdd00`; never `outline:none` unreplaced |
+| Overflow/reflow | No horizontal overflow at 390px; support 200% text scaling; body floor 11px micro-label, 16–17px reading body |
+| Motion | `prefers-reduced-motion` fallback on every animation (instant/opacity); autoplaying motion >5s pausable (WCAG 2.2.2) |
+| Console | 0 errors during a11y test runs |
+
+## Behaviour contracts (P0)
+
+Authority: React Aria depth bar → Radix/Base UI contracts → APG patterns. Hand-rolled widget that cannot meet its contract = use the primitive.
+
+- Universal: keyboard-only operable; tab order = visual order; no positive `tabindex`; skip-link on shells; colour never sole meaning carrier; every control has accessible name; icon-only = `aria-label` + tooltip; decorative icons `aria-hidden`.
+- Select/combobox: ↑/↓, Enter, Esc, type-ahead, Home/End; one focus pattern (trigger + activedescendant OR roving), never hybrid; `aria-expanded/selected`.
+- Tabs: ←/→, Home/End, roving tabindex (one tab stop), `aria-selected/controls`, activation mode declared.
+- Menu: ↑/↓, Enter, Esc, type-ahead; focus in on open, return to trigger on close.
+- Modal: focus trap, Esc closes (unless destructive-in-progress), initial focus safest element, return focus to invoker, `role=dialog aria-modal`, background inert.
+- Toast: never steals focus; `role=status` polite, `role=alert` only urgent; live region in DOM before injection; error persists ≥8s; critical errors never toast-only.
+- Table: `<th scope>`, `aria-sort`, caption/label naming dataset; arrow-key grid only for true data grids.
+- Forms: label 12 above persistent, `aria-describedby` → helper+error, `aria-invalid`, correct autocomplete/inputmode; reward-early-punish-late (blur validate, live recheck after first error); error summary with anchor links + focus moved on submit; retain all input.
+- State change focus: route change → main heading; item deleted → next item/heading + Undo toast, never drop to `<body>`; async load → polite announcement, no focus theft.
+- Disabled: readable ≥3:1 target, reason nearby; if user must discover why, `aria-disabled` + explanation beats removing from tab order.
+
+
+> **P0 payload source:** Data Collect Wave 1 distillation — `research/data-collect/wave1/distilled/` (visual-qa-loop.md, craft-recipe.md, component-state-matrix.md), from 118 atlas sources in `research/data-collect/wave1/`. Values marked ⚠️ are unverified GRAAL defaults, never cite as research.

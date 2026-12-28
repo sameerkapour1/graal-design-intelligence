@@ -4,7 +4,7 @@ description: Implement polished, production-oriented user interfaces from a desi
 license: MIT
 metadata:
   author: GRAAL
-  version: 0.1.0
+  version: 0.2.0-dev
 ---
 
 # UI Implementation
@@ -42,3 +42,22 @@ metadata:
 ## Done means
 
 The implementation runs, important interactions work, responsive layouts have been inspected, key states exist, checks have been executed, and the result has been visually reviewed in a real browser. Report anything not verified.
+
+## Exact-values checklist (P0 — check before calling it done)
+
+- [ ] Type sizes only on anchors 12/14/16/20/24/32/48 (hero 57–72); body lh 1.5, headings 1.1–1.25 ls −0.02em; measure 45–90ch; nothing below 11px; left-aligned product UI.
+- [ ] Spacing on 4px tokens (2–160); stack gaps 8/16/24; card padding 16–24; section 32–48; proximity encodes grouping (related 4–8, groups 16–24, sections 32+).
+- [ ] Radius 4/6–12/16/24, product default 6; nested = outer − padding.
+- [ ] Colour via semantic step jobs (1–2 bg, 3–5 component, 6–8 border, 9–10 solid, 11–12 text), zero raw hex in components; contrast 4.5:1 / 3:1 verified light AND dark.
+- [ ] Dashboard: 1 primary KPI, 3–5 top row, KPI = value+delta+benchmark+trend, tabular right-aligned numbers, sticky header, >200 rows paginated/virtualised.
+- [ ] Checkout: 7–8 fields target, total before payment fields, zero new fees at review, guest path, summary visible/accessible, CTA names step + amount.
+- [ ] Hero: passes 5-second test, H1 clamp(2.5rem,5vw,4.5rem) lh 1.1 <10 words, subline 18–22, exactly 1 primary CTA + 1 real proof, no carousel/stock.
+- [ ] Forms: label 12 above always visible, field 14/16px, correct type/autocomplete/inputmode, item margin 32, buttons margin-top 48, blur validation, error = icon+words+fix, input retained.
+- [ ] Every component: 9 states specified or N/A-with-reason; hover never shifts layout; loading locks size; empty/loading/error exist for every data surface; two table-empties distinguished.
+- [ ] Targets ≥44×44 touch (48 primary mobile); focus ring 2px + 2px offset always visible; keyboard-only walkthrough passes; colour never sole meaning carrier.
+- [ ] One icon set; deliberate font pairing self-hosted/subset where licence allows; every asset licence-gated with source/licence/date recorded.
+- [ ] Motion 100–300ms ⚠️ defaults, reduced-motion fallback on every animation; nothing autoplaying >5s without pause.
+- [ ] Visual QA loop run: captured 390×844 + 1280×800 + states, axe 0 critical/serious, console 0 errors, Lighthouse a11y ≥95 / perf ≥85 / BP ≥90, ≥2 iterations with diffs, evidence pack attached. No evidence = not done.
+
+
+> **P0 payload source:** Data Collect Wave 1 distillation — `research/data-collect/wave1/distilled/` (visual-qa-loop.md, craft-recipe.md, component-state-matrix.md), from 118 atlas sources in `research/data-collect/wave1/`. Values marked ⚠️ are unverified GRAAL defaults, never cite as research.

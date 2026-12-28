@@ -4,7 +4,7 @@ description: Inspect, create, extend, document, or audit a product design system
 license: MIT
 metadata:
   author: GRAAL
-  version: 0.1.0
+  version: 0.2.0-dev
 ---
 
 # Design-System Engineering
@@ -65,3 +65,43 @@ If available, use the official Figma MCP or another approved connector to inspec
 ## Output
 
 Produce an inventory, gap analysis, token proposal, component contracts, migration impact, validation report, and explicit source-of-truth decision. Use `templates/tokens/tokens.example.json` as a starter, not as a universal visual theme.
+
+## Colour-step jobs (P0)
+
+12-step semantic scale, same step = same job in light and dark (Radix model, MIT). Never raw hex in components.
+
+| Step | Job | Step | Job |
+|---|---|---|---|
+| 1 | App background | 7 | Border / focus-ring base |
+| 2 | Subtle background | 8 | Hover border |
+| 3 | Component background | 9 | Solid (brand, primary button) |
+| 4 | Component hover | 10 | Solid hover |
+| 5 | Component active/selected | 11 | Low-contrast text |
+| 6 | Subtle border/separator | 12 | High-contrast text |
+
+Step 9 takes white text except sky/mint/lime/yellow/amber (dark text). Contrast floors: WCAG AA 4.5:1 text, 3:1 large/UI; APCA Lc 75 minimum body, 90 preferred. Dark mode: re-check polarity, never blind-invert. Reference neutrals: light product fg `#1f2328`, muted `#656d76`, border `#d0d7de`, dark canvas `#0d1117`; trust focus `#ffdd00`, error `#ca3535`, success `#0f7a52` — calibrate, don't copy blindly.
+
+## Token values (P0 defaults)
+
+- **Type anchors:** 12/14/16/20/24/32/48, hero 57–72; roles Display 57/64 −0.25 → Label S 11/16 +0.5 (floor); Body L 16/24, Body M 14/20, Title M 16/24 w600, Headline S 24/32 w600; dense admin body 13/20; trust body 19/25.
+- **Spacing (4px base):** 2/4/8/12/16/24/32/40/48/64/80/96/160; stack 8/16/24; card 16–24; section 32–48; form item margin 32, buttons margin-top 48.
+- **Radius:** 4/6–12/16/24/full; product default 6; nested = outer − padding (min 2).
+- **Controls/density:** 14px body, 32px dense controls, 6px radius, borders over shadows (Primer); 8px spacing grid (Carbon); touch targets ≥44px override density on touch surfaces.
+- **Motion ⚠️:** hover 100–150ms, small enter/exit 150–200ms, panel/modal 200–300ms, hero reveal ≤500ms, ease-out; reduced-motion = opacity/instant. ⚠️ unverified defaults pending Wave 2.
+
+## Component state matrix (P0 law)
+
+> No component is "designed" until all nine states are specified or N/A with reason. No screen is "done" until empty, loading, error exist.
+
+States: default · hover · focus · active · disabled · loading · error · empty · success. Core set button/input/select/card/table/nav/modal/toast = 72 cells (51 required, 16 conditional, 5 N/A). Global grammar: hover = one surface/border step, no layout shift; focus = 2px ring + 2px offset, instant, never `outline:none` unreplaced; disabled readable (≥3:1 target) with reason nearby, never the only error message; loading preserves layout size exactly, label verb-ings ("Saving…"), blocks double-submit; error = border + icon + words (never colour alone), what + how to fix; empty = icon + one-line why + one primary action, never fake data; success = check + words stating what happened and what's next.
+
+Key per-component rules: button one primary per view, verb label naming outcome ("Pay $24.00"), loading locks width + `aria-busy`; input persistent label above, helper slot reserved, blur validation, `aria-invalid` + `aria-describedby`, retain input; select native on mobile unless search truly needed, no-results state with clear action; card border-first, skeleton matches final geometry, one tab stop via stretched link; table numbers right + tabular, sticky header, skeleton rows, **two distinct empties** (no-data-yet vs no-filter-results), cached-data honesty label; nav current = weight + indicator + `aria-current`, bottom nav ≤5 with labels; modal focus trap, Esc rules, errors stay inside modal, return focus on close; toast never steals focus, error toast persists ≥8s, critical errors never toast-only.
+
+Behaviour authority stack: React Aria (a11y/i18n depth) → Radix/Base UI (interaction contracts) → shadcn/ui (copy-in recipes) → Primer/Carbon (dense values). If a hand-rolled widget cannot meet its keyboard/focus/ARIA contract, use the primitive.
+
+## Icon & asset gates (P0)
+
+One icon set per product (Phosphor weight-as-emphasis / Lucide neutral / Heroicons small-size / Tabler coverage fallback / Material Symbols variable axes); sizes 16 inline, 20 nav, 24 primary; icon-only only universal actions + `aria-label` + tooltip. Licence gate before any asset ships: backbone MIT/ISC/Apache/OFL/CC0 = use with notices; Fontshare closed = no subset/convert/redistribute; unDraw = never ingest as corpus; stock clears copyright only, not people/brands; GSAP free ≠ open; Tailwind Plus = exclusion only; unknown licence = STOP. Record asset + source URL + licence + date checked. No record = no ship.
+
+
+> **P0 payload source:** Data Collect Wave 1 distillation — `research/data-collect/wave1/distilled/` (visual-qa-loop.md, craft-recipe.md, component-state-matrix.md), from 118 atlas sources in `research/data-collect/wave1/`. Values marked ⚠️ are unverified GRAAL defaults, never cite as research.
